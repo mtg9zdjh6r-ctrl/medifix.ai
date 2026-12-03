@@ -1,0 +1,1138 @@
+{
+  "schema_version": 1,
+  "description": "MediFix AI 公開研究用模擬故障知識庫；非正式 SOP 或實際病患案例。來源連結尚待逐項核對。",
+  "records": [
+    {
+      "id": "NET-01",
+      "category": "網路",
+      "title": "修改 IP 後系統無法連線",
+      "keywords": [
+        "改ip",
+        "網段",
+        "路由",
+        "主機",
+        "工作站",
+        "internet",
+        "網路",
+        "timeout"
+      ],
+      "possible_cause": "IP、遮罩、路由或應用程式主機設定可能不一致。",
+      "steps": [
+        "確認 ipconfig /all 的設定",
+        "比較工作站與主機網段",
+        "確認主機地址及服務埠",
+        "由授權人員檢查連線設定。"
+      ],
+      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
+      "customer_question": "請問是改過網路設定後才不能使用嗎？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig",
+        "link_status": "unverified_reference"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "NET-02",
+      "category": "網路",
+      "title": "工作站無法連接主機",
+      "keywords": [
+        "ping",
+        "連不到",
+        "主機",
+        "網路線",
+        "單台",
+        "電腦"
+      ],
+      "possible_cause": "網路介面、路由或主機服務可能異常。",
+      "steps": [
+        "確認網路介面及連線狀態",
+        "檢查 IP 設定",
+        "測試主機可達性（ICMP 可能受限）",
+        "確認服務埠。"
+      ],
+      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
+      "customer_question": "其他電腦也連不上嗎？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping",
+        "link_status": "unverified_reference"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "DB-01",
+      "category": "資料庫",
+      "title": "SQL Server 連線逾時",
+      "keywords": [
+        "sql",
+        "timeout",
+        "逾時",
+        "database",
+        "資料庫",
+        "1433"
+      ],
+      "possible_cause": "可能是主機地址、資料庫服務或網路連接埠問題。",
+      "steps": [
+        "記錄完整錯誤訊息",
+        "確認伺服器地址與埠",
+        "檢查資料庫服務狀態",
+        "由管理員檢查防火牆規則與連線設定。"
+      ],
+      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
+      "customer_question": "畫面有出現連線逾時或其他錯誤嗎？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/troubleshoot-connecting-to-the-sql-server-database-engine",
+        "link_status": "unverified_reference"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "DB-02",
+      "category": "資料庫",
+      "title": "MySQL 服務啟動失敗",
+      "keywords": [
+        "mysql",
+        "啟動",
+        "3306",
+        "service",
+        "服務",
+        "error",
+        "log"
+      ],
+      "possible_cause": "可能存在設定錯誤、磁碟不足或埠衝突。",
+      "steps": [
+        "查看錯誤日誌",
+        "確認磁碟空間",
+        "由管理員檢查服務與埠狀態",
+        "備份並依維護流程處理，勿直接刪除資料檔。"
+      ],
+      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
+      "customer_question": "是全部電腦都不能使用，還是只有這台？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://dev.mysql.com/doc/refman/8.4/en/error-log.html",
+        "link_status": "unverified_reference"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "WIN-01",
+      "category": "Windows",
+      "title": "共用資料夾要求密碼",
+      "keywords": [
+        "smb",
+        "共用",
+        "資料夾",
+        "密碼",
+        "認證",
+        "帳號",
+        "windows",
+        "共享"
+      ],
+      "possible_cause": "帳號格式、快取認證或共用權限可能不符。",
+      "steps": [
+        "確認共用端帳號與權限",
+        "確認是否有舊的認證",
+        "請管理員確認 SMB 安全設定",
+        "不要為排查關閉認證或啟用不安全的訪客存取。"
+      ],
+      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
+      "customer_question": "其他電腦可以正常開啟共用資料夾嗎？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/enable-insecure-guest-logons-smb2-and-smb3",
+        "link_status": "unverified_reference"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "WIN-02",
+      "category": "Windows",
+      "title": "磁碟空間不足",
+      "keywords": [
+        "disk",
+        "硬碟",
+        "容量",
+        "空間",
+        "c槽",
+        "滿了"
+      ],
+      "possible_cause": "應用程式可能無法建立暫存檔或寫入日誌。",
+      "steps": [
+        "查看可用容量",
+        "辨識大型檔案類型",
+        "請管理員依保留政策清理",
+        "勿刪除醫療資料或資料庫檔案。"
+      ],
+      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
+      "customer_question": "電腦有顯示空間不足嗎？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://support.microsoft.com/windows",
+        "link_status": "unverified_reference"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "PR-01",
+      "category": "周邊設備",
+      "title": "印表機無法列印",
+      "keywords": [
+        "printer",
+        "印表機",
+        "列印",
+        "卡住",
+        "spooler"
+      ],
+      "possible_cause": "可能為印表機離線、佇列卡住或驅動設定。",
+      "steps": [
+        "確認電源及連線",
+        "確認預設印表機",
+        "查看列印佇列",
+        "由授權人員檢查驅動及列印服務。"
+      ],
+      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
+      "customer_question": "其他文件可以正常列印嗎？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://support.microsoft.com/windows",
+        "link_status": "unverified_reference"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "NET-03",
+      "category": "網路",
+      "title": "網路正常但主機名稱無法解析",
+      "keywords": [
+        "dns",
+        "網域",
+        "名稱",
+        "解析",
+        "nslookup"
+      ],
+      "possible_cause": "可能為 DNS 設定、紀錄或名稱拼寫問題。",
+      "steps": [
+        "比對主機名稱",
+        "使用 nslookup 檢查解析",
+        "比較正常工作站 DNS 設定",
+        "請管理員確認 DNS 紀錄。"
+      ],
+      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
+      "customer_question": "是所有網站都不能開，還是只有系統主機找不到？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup",
+        "link_status": "unverified_reference"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "SEC-01",
+      "category": "資訊安全",
+      "title": "系統登入失敗或帳號鎖定",
+      "keywords": [
+        "登入",
+        "login",
+        "password",
+        "鎖定",
+        "帳密",
+        "權限"
+      ],
+      "possible_cause": "可能為認證失敗、帳號鎖定或服務中斷。",
+      "steps": [
+        "確認錯誤類型",
+        "確認影響範圍",
+        "使用正式的帳號恢復流程",
+        "勿提供帳密或繞過權限。"
+      ],
+      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
+      "customer_question": "畫面顯示帳號鎖定還是登入失敗？請不要提供密碼。",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://learn.microsoft.com/en-us/windows/security/",
+        "link_status": "unverified_reference"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "HIS-01",
+      "category": "醫療資訊",
+      "title": "醫療系統單一工作站無法啟動",
+      "keywords": [
+        "his",
+        "診所",
+        "掛號",
+        "看診",
+        "系統",
+        "打不開",
+        "單台",
+        "其他正常"
+      ],
+      "possible_cause": "可能為工作站環境、設定或依賴服務異常。",
+      "steps": [
+        "記錄去識別化錯誤",
+        "確認其他工作站是否正常",
+        "檢查應用程式及網路狀態",
+        "依廠商正式支援流程升級處理。"
+      ],
+      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
+      "customer_question": "只有這台電腦打不開嗎？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "HIS-02",
+      "category": "醫療資訊",
+      "title": "多台工作站同時無法使用系統",
+      "keywords": [
+        "全部",
+        "多台",
+        "都不能",
+        "掛號",
+        "停機",
+        "系統",
+        "中斷"
+      ],
+      "possible_cause": "可能為共用主機、網路或服務中斷，須優先升級。",
+      "steps": [
+        "確認影響範圍",
+        "啟動機構既定停機流程",
+        "由授權人員檢查共用服務",
+        "記錄事件並聯絡正式支援。"
+      ],
+      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
+      "customer_question": "是所有工作站都不能使用嗎？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "DB-03",
+      "category": "資料庫",
+      "title": "資料庫備份失敗",
+      "keywords": [
+        "backup",
+        "備份",
+        "失敗",
+        "空間",
+        "權限"
+      ],
+      "possible_cause": "可能為目的地容量、權限或備份服務異常。",
+      "steps": [
+        "記錄錯誤代碼",
+        "確認目的地可用容量",
+        "確認備份服務與權限",
+        "依正式流程重新驗證備份及還原測試。"
+      ],
+      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
+      "customer_question": "備份畫面有顯示錯誤訊息嗎？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/back-up-and-restore-of-sql-server-databases",
+        "link_status": "unverified_reference"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "NHI-001",
+      "category": "健保讀卡",
+      "title": "健保卡機無法使用",
+      "keywords": [
+        "健保卡",
+        "卡機",
+        "讀卡",
+        "智慧卡",
+        "晶片",
+        "過卡",
+        "醫事卡"
+      ],
+      "possible_cause": "可能涉及供電、連線、卡片辨識或控制軟體。",
+      "steps": [
+        "確認卡機與主機連線",
+        "重新插卡測試",
+        "授權後檢查裝置管理員、驅動及智慧卡辨識",
+        "依正式文件核對控制軟體及憑證狀態。"
+      ],
+      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
+      "customer_question": "只有這台不能讀卡，還是其他台也不行？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "PR-02",
+      "category": "報表列印",
+      "title": "單據預覽空白或列印錯位",
+      "keywords": [
+        "診斷證明",
+        "收據",
+        "藥袋",
+        "處方簽",
+        "報表",
+        "空白",
+        "錯位"
+      ],
+      "possible_cause": "可能是報表資料、版型或紙張設定問題。",
+      "steps": [
+        "確認其他文件能否列印",
+        "檢查預覽與紙張設定",
+        "以模擬資料驗證範本",
+        "由授權人員處理。"
+      ],
+      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
+      "customer_question": "列印預覽有正常顯示嗎？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "VAC-01",
+      "category": "疫苗管理",
+      "title": "疫苗上傳或名單異常",
+      "keywords": [
+        "疫苗",
+        "NIIS",
+        "接種",
+        "名單",
+        "API",
+        "上傳",
+        "自費",
+        "公費"
+      ],
+      "possible_cause": "可能涉及接種資料、分類、代碼對應或受理狀態。",
+      "steps": [
+        "確認日期與影響範圍",
+        "核對接種紀錄及疫苗分類",
+        "確認受理及檢核結果",
+        "依正式文件處理。"
+      ],
+      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
+      "customer_question": "是上傳失敗還是名單找不到？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "VAC-02",
+      "category": "疫苗管理",
+      "title": "疫苗批號或庫存異常",
+      "keywords": [
+        "疫苗",
+        "批號",
+        "劑別",
+        "庫存",
+        "提領",
+        "耗用"
+      ],
+      "possible_cause": "可能涉及主檔或庫存異動資料。",
+      "steps": [
+        "核對疫苗種類與批號",
+        "核對期初及各類庫存異動",
+        "比對實際數量",
+        "勿直接修改正式資料庫。"
+      ],
+      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
+      "customer_question": "是哪一種疫苗的批號或數量不對？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "CLM-01",
+      "category": "健保申報",
+      "title": "申報轉檔或上傳異常",
+      "keywords": [
+        "申報",
+        "XML",
+        "轉檔",
+        "上傳",
+        "總表",
+        "IC",
+        "藥價"
+      ],
+      "possible_cause": "可能涉及格式、資料或受理狀態。",
+      "steps": [
+        "確認申報階段及是否已上傳",
+        "檢查錯誤紀錄及適用規格",
+        "由申報負責人處理",
+        "勿盲目重送。"
+      ],
+      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
+      "customer_question": "目前是轉檔、上傳，還是查詢結果時出錯？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "NHI-002",
+      "category": "健保讀卡",
+      "title": "讀卡機沒有供電反應",
+      "keywords": [
+        "讀卡機沒亮燈",
+        "卡機沒反應",
+        "USB",
+        "電源"
+      ],
+      "possible_cause": "供電或接線異常；指示燈表現因型號而異。",
+      "steps": [
+        "請客戶確認卡機線是否插好及是否有反應",
+        "在安全且不影響其他設備時重新插接",
+        "由授權人員檢查 USB 裝置狀態。"
+      ],
+      "verification": "測試設備辨識及實際讀卡。",
+      "customer_question": "請問卡機的線有插好嗎？現在有沒有反應？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "NHI-003",
+      "category": "健保讀卡",
+      "title": "電腦無法辨識讀卡機",
+      "keywords": [
+        "找不到卡機",
+        "裝置管理員",
+        "smart",
+        "card",
+        "USB",
+        "驅動"
+      ],
+      "possible_cause": "可能為裝置連線或驅動異常。",
+      "steps": [
+        "確認接線",
+        "由授權人員查看裝置管理員",
+        "依設備官方文件檢查適用驅動",
+        "重新測試設備。"
+      ],
+      "verification": "電腦可辨識設備且測試讀卡正常。",
+      "customer_question": "插好卡機後，電腦有沒有出現任何反應？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "NHI-004",
+      "category": "健保讀卡",
+      "title": "插卡後無法讀取晶片",
+      "keywords": [
+        "晶片",
+        "智慧卡",
+        "插卡",
+        "讀不到",
+        "過卡"
+      ],
+      "possible_cause": "可能為插卡方向、卡片或讀卡設備辨識異常。",
+      "steps": [
+        "確認卡片插入方向",
+        "重新插卡",
+        "依核准流程使用測試卡或已知正常設備交叉確認",
+        "由授權人員檢查智慧卡辨識。"
+      ],
+      "verification": "確認讀卡結果正常，不記錄卡片識別資料。",
+      "customer_question": "請把卡片拔起來再插入，卡機有沒有反應？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "NHI-005",
+      "category": "健保讀卡",
+      "title": "讀卡軟體找不到已辨識的卡機",
+      "keywords": [
+        "控制軟體",
+        "主控台",
+        "重新讀取",
+        "重新偵測",
+        "卡機"
+      ],
+      "possible_cause": "可能為應用程式未重新偵測設備或相容性異常。",
+      "steps": [
+        "確認作業系統能辨識卡機",
+        "由授權人員依正式文件重新偵測設備",
+        "確認適用版本",
+        "仍異常時升級處理。"
+      ],
+      "verification": "軟體列出設備並完成讀卡測試。",
+      "customer_question": "卡機有反應，但系統畫面還是找不到卡機嗎？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "NHI-006",
+      "category": "健保讀卡",
+      "title": "讀卡後憑證驗證失敗",
+      "keywords": [
+        "醫事卡",
+        "憑證",
+        "驗證失敗",
+        "認證",
+        "錯誤"
+      ],
+      "possible_cause": "可能為憑證狀態、卡片辨識或服務異常。",
+      "steps": [
+        "確認設備與卡片辨識",
+        "記錄去識別化錯誤代碼",
+        "由授權人員依適用正式文件檢查憑證",
+        "不要分享金鑰或繞過驗證。"
+      ],
+      "verification": "正式驗證及業務功能測試均通過。",
+      "customer_question": "請問是卡片讀不到，還是讀到後跳出驗證錯誤？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "PR-03",
+      "category": "報表列印",
+      "title": "診斷證明無法列印",
+      "keywords": [
+        "診斷證明",
+        "印不出",
+        "證明",
+        "報表"
+      ],
+      "possible_cause": "可能為單一報表或輸出裝置異常。",
+      "steps": [
+        "確認其他單據是否正常",
+        "檢查預覽",
+        "用模擬資料確認報表內容及版型",
+        "由授權人員處理。"
+      ],
+      "verification": "測試單據可正常預覽與列印。",
+      "customer_question": "其他單據印得出來嗎？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "PR-04",
+      "category": "報表列印",
+      "title": "收據金額或版面異常",
+      "keywords": [
+        "收據",
+        "金額",
+        "自費",
+        "標準",
+        "收據錯位"
+      ],
+      "possible_cause": "可能為來源資料、紙張或報表設定不符。",
+      "steps": [
+        "核對畫面金額與預覽",
+        "區分資料錯誤及版面錯誤",
+        "確認紙張尺寸",
+        "由負責人核對帳務。"
+      ],
+      "verification": "模擬收據內容及版面與預期一致。",
+      "customer_question": "畫面金額也不對，還是只有印出來的位置不對？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "PR-05",
+      "category": "報表列印",
+      "title": "藥袋列印錯位",
+      "keywords": [
+        "藥袋",
+        "標籤",
+        "偏移",
+        "紙張",
+        "印表機"
+      ],
+      "possible_cause": "可能為紙張大小、方向、縮放或版型問題。",
+      "steps": [
+        "確認紙張規格及放置方向",
+        "檢查列印預覽",
+        "以測試標籤核對設定",
+        "不得更動處方內容。"
+      ],
+      "verification": "測試標籤位置及文字清楚。",
+      "customer_question": "是整張藥袋偏掉，還是只有某一欄不對？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "PR-06",
+      "category": "報表列印",
+      "title": "慢性處方簽無法輸出",
+      "keywords": [
+        "慢性處方簽",
+        "連續處方",
+        "印不出"
+      ],
+      "possible_cause": "可能為單據資料不完整或報表異常。",
+      "steps": [
+        "確認其他單據是否正常",
+        "核對預覽及資料完整性",
+        "由授權人員依正式流程檢查",
+        "不得自行修改處方。"
+      ],
+      "verification": "使用測試資料可正常輸出。",
+      "customer_question": "一般處方簽也印不出來嗎？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "CLM-02",
+      "category": "健保申報",
+      "title": "IC 上傳結果缺漏",
+      "keywords": [
+        "IC",
+        "上傳",
+        "看診紀錄",
+        "缺少",
+        "漏傳"
+      ],
+      "possible_cause": "可能為日期範圍、提交失敗或處理尚未完成。",
+      "steps": [
+        "確認影響範圍及提交日期",
+        "核對受理紀錄",
+        "依現行正式規格確認缺漏",
+        "由申報人員依核准流程補正。"
+      ],
+      "verification": "受理結果與應上傳紀錄核對一致。",
+      "customer_question": "是全部都沒出現，還是只有幾筆沒有？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "CLM-03",
+      "category": "健保申報",
+      "title": "XML 格式檢核失敗",
+      "keywords": [
+        "xml",
+        "格式",
+        "欄位",
+        "轉檔",
+        "錯誤"
+      ],
+      "possible_cause": "可能為格式版本或必要欄位不符。",
+      "steps": [
+        "確認適用申報規格與版本",
+        "檢視去識別化錯誤",
+        "由負責人核對欄位",
+        "在未提交時重新驗證格式。"
+      ],
+      "verification": "符合適用檢核規格；正式受理另行確認。",
+      "customer_question": "轉檔時有顯示錯誤代碼嗎？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "CLM-04",
+      "category": "健保申報",
+      "title": "健保藥價比對異常",
+      "keywords": [
+        "公告藥價",
+        "健保碼",
+        "價格",
+        "藥檔",
+        "比對"
+      ],
+      "possible_cause": "可能為生效日期、版本或藥品代碼不一致。",
+      "steps": [
+        "查核健保署現行公告及適用日期",
+        "確認代碼與資料版本",
+        "由醫事及申報人員核對",
+        "不要自行替換處方。"
+      ],
+      "verification": "經負責人確認適用資料與申報紀錄一致。",
+      "customer_question": "是單一藥品價格不對，還是很多項都不對？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "CLM-05",
+      "category": "健保申報",
+      "title": "申報上傳後找不到總表",
+      "keywords": [
+        "總表",
+        "查不到",
+        "上傳",
+        "受理",
+        "結果"
+      ],
+      "possible_cause": "可能為受理尚未完成、查詢期間不符或提交未成功。",
+      "steps": [
+        "確認申報期間及提交紀錄",
+        "查核正式受理狀態",
+        "依支援流程取得結果",
+        "不要盲目重新上傳。"
+      ],
+      "verification": "確認正式受理及對應總表。",
+      "customer_question": "上傳時有顯示成功嗎？目前查詢的是哪個申報月份？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "CLM-06",
+      "category": "健保申報",
+      "title": "申報資料與系統紀錄不一致",
+      "keywords": [
+        "申報",
+        "資料比對",
+        "差異",
+        "補正"
+      ],
+      "possible_cause": "可能為期間、資料版本或欄位不一致。",
+      "steps": [
+        "核對資料範圍與版本",
+        "定位差異類型",
+        "由申報負責人確認正式更正流程",
+        "保留稽核紀錄。"
+      ],
+      "verification": "更正後按正式程序核對結果。",
+      "customer_question": "是筆數不同，還是某些金額或資料內容不一致？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "VAC-03",
+      "category": "疫苗管理",
+      "title": "新增疫苗時找不到種類或劑別",
+      "keywords": [
+        "疫苗",
+        "種類",
+        "劑別",
+        "找不到",
+        "新增"
+      ],
+      "possible_cause": "可能為適用疫苗主檔未建立或版本不符。",
+      "steps": [
+        "確認疫苗名稱、類型與劑別",
+        "比對正式資料來源",
+        "由授權人員依適用系統文件維護",
+        "不得自行決定接種條件。"
+      ],
+      "verification": "測試選單可正確顯示對應項目。",
+      "customer_question": "是找不到疫苗名稱，還是找不到要選的劑別？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "VAC-04",
+      "category": "疫苗管理",
+      "title": "接種名單沒有資料",
+      "keywords": [
+        "接種",
+        "名單",
+        "缺漏",
+        "登打",
+        "醫令",
+        "疫苗"
+      ],
+      "possible_cause": "可能為日期範圍、接種紀錄或代碼對應問題。",
+      "steps": [
+        "核對日期與適用篩選",
+        "確認接種紀錄及代碼對應",
+        "由授權人員核對資料",
+        "依正式程序更正。"
+      ],
+      "verification": "應列入的模擬紀錄可在名單中查到。",
+      "customer_question": "整份名單都空白，還是只有某幾筆沒有？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "VAC-05",
+      "category": "疫苗管理",
+      "title": "找不到疫苗批號",
+      "keywords": [
+        "疫苗",
+        "批號",
+        "選單",
+        "找不到"
+      ],
+      "possible_cause": "可能為種類對應、批號資料或有效狀態問題。",
+      "steps": [
+        "確認種類與劑別",
+        "核對批號及有效狀態",
+        "由授權人員確認主檔",
+        "勿任意套用其他批號。"
+      ],
+      "verification": "測試選單顯示正確批號。",
+      "customer_question": "疫苗名稱找得到，但是選不到批號嗎？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "VAC-06",
+      "category": "疫苗管理",
+      "title": "疫苗 API 交易失敗或結果未回傳",
+      "keywords": [
+        "NIIS",
+        "API",
+        "交易",
+        "失敗",
+        "結果",
+        "檢核"
+      ],
+      "possible_cause": "可能為網路、資料格式、認證或受理處理問題。",
+      "steps": [
+        "確認提交及查詢時間",
+        "核對去識別化錯誤訊息",
+        "依正式規格查詢檢核結果",
+        "不要重複盲送。"
+      ],
+      "verification": "正式受理結果與提交批次一致。",
+      "customer_question": "是按上傳就出錯，還是上傳後查不到結果？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "VAC-07",
+      "category": "疫苗管理",
+      "title": "公自費疫苗分類不一致",
+      "keywords": [
+        "公費",
+        "自費",
+        "疫苗",
+        "分類",
+        "耗用"
+      ],
+      "possible_cause": "可能為基本資料或分類設定不一致。",
+      "steps": [
+        "核對適用正式規範、疫苗來源與接種資料",
+        "由授權醫事人員確認",
+        "依正式程序更正，不推定所有自費資料均免上傳。"
+      ],
+      "verification": "分類及相關紀錄由負責人確認一致。",
+      "customer_question": "這次接種使用的是公費還是自費疫苗？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "SEC-02",
+      "category": "資訊安全",
+      "title": "安全軟體阻擋醫療應用程式",
+      "keywords": [
+        "防毒",
+        "阻擋",
+        "安全",
+        "警示",
+        "相容性"
+      ],
+      "possible_cause": "可能為安全政策、檔案完整性或相容性問題。",
+      "steps": [
+        "保存不含機密的警示資訊",
+        "由管理員驗證軟體來源與完整性",
+        "依核准程序評估最小範圍例外",
+        "不得全面關閉防護。"
+      ],
+      "verification": "經授權的測試環境正常且安全措施仍有效。",
+      "customer_question": "畫面有出現安全警示嗎？",
+      "source": {
+        "type": "synthetic",
+        "related_url": null,
+        "link_status": "not_applicable"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-03"
+    }
+  ]
+}
