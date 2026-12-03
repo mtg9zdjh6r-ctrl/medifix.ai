@@ -46,3 +46,10 @@ GitHub repository Settings → Pages → Build and deployment → Deploy from a 
 
 ## 安全及限制
 僅使用公開及自編模擬資料。禁止輸入病患資訊、帳密、診所識別資訊與公司機密。不得自動修改正式系統。實際操作由授權人員依正式維護流程執行。這不是臨床決策工具，也尚未驗證正式醫療環境適用性。
+
+
+## v0.4-alpha — optional Cloudflare Workers AI backend (deployment pending)
+- Connect this GitHub repository to a Worker named medifix-ai. Root directory: backend. Build command: empty. Deploy command: npx wrangler deploy. The Wrangler file sets AI binding.
+- In Worker Settings > Variables and Secrets create a Secret named DEMO_KEY with a unique random value at least 24 characters long. Never commit it, share it, or use an account password/API token. Keep Workers Free plan; capacity and model availability must be tested.
+- Open the GitHub Pages AI 診斷測試 tab, enter your own Worker HTTPS URL and DEMO_KEY locally, test /health and a synthetic question. Health is configuration-only. No credentials or query saved by the front-end code.
+- Backend snapshots 37 synthetic records, retrieves four by lexical overlap, calls Qwen3-30B, returns selected record IDs. No embedding/vector index yet. Regenerate snapshot if dataset changes. No live deployment or inference verified. No formal rate limiting beyond provider quotas and a private demo secret; do not distribute secret publicly. Never use actual patient/company/customer data.
