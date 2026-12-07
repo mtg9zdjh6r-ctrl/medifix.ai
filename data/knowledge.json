@@ -1133,6 +1133,322 @@
       "system_version": "vendor_neutral",
       "visibility": "public",
       "updated_at": "2026-12-03"
+    },
+    {
+      "id": "VPN-01",
+      "category": "健保VPN與申報",
+      "title": "健保 VPN 網頁無法開啟",
+      "keywords": [
+        "健保",
+        "VPN",
+        "medvpn",
+        "網頁",
+        "打不開",
+        "連不到",
+        "逾時",
+        "全部"
+      ],
+      "possible_cause": "可能是院所核准連線、名稱解析、端點可達性或服務異常。",
+      "steps": [
+        "確認是單台或多台受影響",
+        "核對使用的是院所核准的服務入口與連線環境",
+        "由授權人員檢查網路與官方公告",
+        "必要時洽正式支援窗口，不使用一般商用 VPN 替代。"
+      ],
+      "verification": "從核准工作站確認指定服務入口正常開啟。",
+      "customer_question": "請問健保網站只有這台電腦打不開，還是其他台也一樣？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://www.nhi.gov.tw/ch/cp-5802-e44ce-2820-1.html",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-07",
+        "note": "官方公開背景資料；本案例為自行設計，非正式操作手冊。"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "id": "VPN-02",
+      "category": "健保VPN與申報",
+      "title": "健保資訊網憑證或讀卡元件登入異常",
+      "keywords": [
+        "健保",
+        "VPN",
+        "登入",
+        "憑證",
+        "元件",
+        "讀卡機",
+        "驗證",
+        "版本",
+        "瀏覽器"
+      ],
+      "possible_cause": "可能是卡片辨識、元件版本、憑證狀態或使用環境不符。",
+      "steps": [
+        "辨識 VPN 或 Internet 服務入口",
+        "確認卡機及卡片能否辨識",
+        "依該入口現行官方電腦設定及相容性說明檢查元件",
+        "由授權人員確認憑證狀態，不要求 PIN、私鑰或帳密。"
+      ],
+      "verification": "使用核准設備及適用憑證，確認登入完成。",
+      "customer_question": "是網頁打得開卻無法登入，還是卡片完全讀不到？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://med.nhi.gov.tw/",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-07",
+        "note": "健保資訊網 Internet 入口公開說明；不可推定 VPN 各業務的元件版本、排程或畫面相同。"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "id": "VPN-03",
+      "category": "健保VPN與申報",
+      "title": "登入後看不到醫療費用申報功能",
+      "keywords": [
+        "健保",
+        "VPN",
+        "申報",
+        "功能",
+        "選單",
+        "權限",
+        "找不到",
+        "登入"
+      ],
+      "possible_cause": "可能是入口、角色或業務服務權限不符。",
+      "steps": [
+        "確認目前使用的服務入口及預期業務",
+        "確認同一授權角色是否能看到該功能",
+        "由院所管理者核對權限或洽正式窗口",
+        "不可借用別人的憑證或繞過權限。"
+      ],
+      "verification": "由有權限的使用者確認正確功能可用。",
+      "customer_question": "您已經登入了，但畫面找不到醫療費用申報嗎？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://www.nhi.gov.tw/ch/cp-5802-e44ce-2820-1.html",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-07",
+        "note": "官方公開背景資料；本案例為自行設計，非正式操作手冊。"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "id": "VPN-04",
+      "category": "健保VPN與申報",
+      "title": "VPN 預檢或申報 XML 檢核錯誤",
+      "keywords": [
+        "健保",
+        "VPN",
+        "預檢",
+        "XML",
+        "申報",
+        "格式",
+        "錯誤",
+        "檢核"
+      ],
+      "possible_cause": "可能是檔案格式、業務類型、費用年月或欄位規格不一致。",
+      "steps": [
+        "區分尚未正式提交的預檢和已提交的檢核",
+        "確認門診、住院或交付機構適用的格式與版本",
+        "讓授權人員核對去識別化錯誤及官方規格",
+        "已提交者先查受理狀態再決定更正流程。"
+      ],
+      "verification": "依適用規格完成格式檢核；正式受理須另行確認。",
+      "customer_question": "是預檢時出錯，還是已正式上傳後才顯示檢核錯誤？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://www.nhi.gov.tw/ch/cp-5650-68adf-2762-1.html",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-07",
+        "note": "官方公開背景資料；本案例為自行設計，非正式操作手冊。"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "id": "VPN-05",
+      "category": "健保VPN與申報",
+      "title": "VPN 申報上傳後持續檢核中",
+      "keywords": [
+        "健保",
+        "VPN",
+        "申報",
+        "檢核中",
+        "上傳",
+        "等待",
+        "受理",
+        "維護"
+      ],
+      "possible_cause": "可能為後端排程、維護或仍在受理處理中；不能只靠等待時間推定結果。",
+      "steps": [
+        "確認適用業務、提交紀錄及處理狀態",
+        "查看該服務官方維護公告",
+        "先保留原提交紀錄，不盲目刪除或重送",
+        "超過正式指引的處理時間時洽支援窗口。"
+      ],
+      "verification": "確認對應批次正式檢核或受理結果，而非僅看上傳成功。",
+      "customer_question": "有顯示已收件或檢核中嗎？還是連上傳紀錄都沒有？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://med.nhi.gov.tw/",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-07",
+        "note": "健保資訊網 Internet 入口公開說明；不可推定 VPN 各業務的元件版本、排程或畫面相同。"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "id": "VPN-06",
+      "category": "健保VPN與申報",
+      "title": "VPN 醫療費用申報總表無法線上確認",
+      "keywords": [
+        "健保",
+        "VPN",
+        "電子總表",
+        "總表",
+        "線上確認",
+        "負責醫師",
+        "憑證"
+      ],
+      "possible_cause": "可能為未參加電子總表作業、身分驗證或申報批次狀態不符。",
+      "steps": [
+        "確認院所是否參與線上確認作業",
+        "核對費用年月及正式受理狀態",
+        "依官方說明由負責醫師使用適用醫事人員憑證辦理",
+        "確認不了時洽轄區業務組。"
+      ],
+      "verification": "由負責人核對對應總表線上確認結果。",
+      "customer_question": "是找不到總表，還是已看到總表但無法線上確認？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://www.nhi.gov.tw/ch/cp-3222-1b59e-2340-1.html",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-07",
+        "note": "官方公開背景資料；本案例為自行設計，非正式操作手冊。"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "id": "VPN-07",
+      "category": "健保VPN與申報",
+      "title": "VPN 申報後要更正或重新上傳",
+      "keywords": [
+        "健保",
+        "VPN",
+        "申報",
+        "重送",
+        "重傳",
+        "更正",
+        "補正",
+        "刪除"
+      ],
+      "possible_cause": "可能是已送出資料需要更正；適用流程因業務及受理階段而異。",
+      "steps": [
+        "先確認提交紀錄與受理階段",
+        "查核目前適用的申報規定與正式更正流程",
+        "由申報負責人確認是否及如何處理",
+        "未確認前不重複申報或刪除紀錄。"
+      ],
+      "verification": "確認更正受理結果及留存紀錄，避免重複提交。",
+      "customer_question": "這筆資料已正式送出嗎？目前是檢核中、退件還是已受理？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://www.nhi.gov.tw/ch/np-2752-1.html",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-07",
+        "note": "官方公開背景資料；本案例為自行設計，非正式操作手冊。"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "id": "VPN-08",
+      "category": "健保VPN與申報",
+      "title": "VPN 申報總表與院內資料不一致",
+      "keywords": [
+        "健保",
+        "VPN",
+        "申報",
+        "總表",
+        "金額",
+        "點數",
+        "筆數",
+        "差異",
+        "核對"
+      ],
+      "possible_cause": "可能是申報年月、批次、版本或資料範圍不同。",
+      "steps": [
+        "核對費用年月及批次",
+        "區分點數、金額與件數的差異",
+        "確認下載的是相符的申報總表",
+        "由申報負責人依正式規定核對，勿直接修改病歷或正式資料。"
+      ],
+      "verification": "經負責人確認兩邊比較範圍一致且差異已處理。",
+      "customer_question": "是總表的筆數不對，還是點數、金額不一致？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://www.nhi.gov.tw/ch/cp-3222-1b59e-2340-1.html",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-07",
+        "note": "官方公開背景資料；本案例為自行設計，非正式操作手冊。"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "id": "VPN-09",
+      "category": "健保VPN與申報",
+      "title": "VPN 健保卡就醫資料上傳與月申報混淆",
+      "keywords": [
+        "健保",
+        "VPN",
+        "IC",
+        "上傳",
+        "月申報",
+        "就醫資料",
+        "醫療費用",
+        "混淆"
+      ],
+      "possible_cause": "兩者屬不同業務目的，需分別依適用規格確認提交結果。",
+      "steps": [
+        "先釐清問題是健保卡就醫資料上傳或醫療費用申報",
+        "核對所用業務入口及適用規格",
+        "分別確認該業務提交及檢核結果",
+        "不以一項成功推定另一項完成。"
+      ],
+      "verification": "確認所問業務的正式檢核或受理結果。",
+      "customer_question": "您指的是每天的健保卡就醫資料上傳，還是每月醫療費用申報？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://www.nhi.gov.tw/ch/np-2752-1.html",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-07",
+        "note": "官方公開背景資料；本案例為自行設計，非正式操作手冊。"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "vendor_neutral",
+      "visibility": "public",
+      "updated_at": "2026-12-07"
     }
   ]
 }
