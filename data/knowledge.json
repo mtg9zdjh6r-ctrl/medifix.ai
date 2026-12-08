@@ -18,22 +18,24 @@
       ],
       "possible_cause": "IP、遮罩、路由或應用程式主機設定可能不一致。",
       "steps": [
-        "確認 ipconfig /all 的設定",
-        "比較工作站與主機網段",
-        "確認主機地址及服務埠",
-        "由授權人員檢查連線設定。"
+        "使用 ipconfig /all 唯讀確認工作站網卡、IP、遮罩及預設閘道",
+        "由授權人員比對核准的網路配置及應用程式目標主機",
+        "確認是否只有單台工作站受影響；勿直接變更 IP 或釋放 DHCP 租約",
+        "由授權人員依變更程序處理並保留回復方案"
       ],
-      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
+      "verification": "核准配置與實際設定一致，且應用程式可正常連線。",
       "customer_question": "請問是改過網路設定後才不能使用嗎？",
       "source": {
         "type": "synthetic",
         "related_url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig",
-        "link_status": "unverified_reference"
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-08",
+        "note": "Microsoft Learn 命令文件支持工具用途；排查流程為自編模擬，未經院所實測。"
       },
       "review_status": "demo_unvalidated",
-      "system_version": "vendor_neutral",
+      "system_version": "Windows 10/11; Windows Server 2016–2025 (vendor neutral)",
       "visibility": "public",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-08"
     },
     {
       "id": "NET-02",
@@ -49,22 +51,24 @@
       ],
       "possible_cause": "網路介面、路由或主機服務可能異常。",
       "steps": [
-        "確認網路介面及連線狀態",
-        "檢查 IP 設定",
-        "測試主機可達性（ICMP 可能受限）",
-        "確認服務埠。"
+        "確認單台或多台工作站受影響",
+        "在核准環境對指定主機執行有限次數 ping，記錄是否收到 ICMP 回覆",
+        "無回覆不等於主機離線，可能有 ICMP 過濾；由授權人員另查應用服務可達性",
+        "不要為測試而關閉防火牆"
       ],
-      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
+      "verification": "確認指定應用服務可用，而非只以 ping 成功判定。",
       "customer_question": "其他電腦也連不上嗎？",
       "source": {
         "type": "synthetic",
         "related_url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping",
-        "link_status": "unverified_reference"
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-08",
+        "note": "Microsoft Learn 命令文件支持工具用途；排查流程為自編模擬，未經院所實測。"
       },
       "review_status": "demo_unvalidated",
-      "system_version": "vendor_neutral",
+      "system_version": "Windows 10/11; Windows Server 2016–2025 (vendor neutral)",
       "visibility": "public",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-08"
     },
     {
       "id": "DB-01",
@@ -236,22 +240,24 @@
       ],
       "possible_cause": "可能為 DNS 設定、紀錄或名稱拼寫問題。",
       "steps": [
-        "比對主機名稱",
-        "使用 nslookup 檢查解析",
-        "比較正常工作站 DNS 設定",
-        "請管理員確認 DNS 紀錄。"
+        "核對應用程式使用的主機名稱是否正確",
+        "使用 nslookup 查詢核准的主機名稱，記錄逾時、無紀錄或拒絕等結果",
+        "由授權人員比對 DNS 回覆與預期地址；不任意改用公共 DNS",
+        "若名稱解析正常仍無法使用，另查應用服務連線"
       ],
-      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
+      "verification": "核准的 DNS 回覆符合預期，且使用原主機名稱的應用連線正常。",
       "customer_question": "是所有網站都不能開，還是只有系統主機找不到？",
       "source": {
         "type": "synthetic",
         "related_url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup",
-        "link_status": "unverified_reference"
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-08",
+        "note": "Microsoft Learn 命令文件支持工具用途；排查流程為自編模擬，未經院所實測。"
       },
       "review_status": "demo_unvalidated",
-      "system_version": "vendor_neutral",
+      "system_version": "Windows 10/11; Windows Server 2016–2025 (vendor neutral)",
       "visibility": "public",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-08"
     },
     {
       "id": "SEC-01",
