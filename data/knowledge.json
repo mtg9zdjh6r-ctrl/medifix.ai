@@ -82,24 +82,26 @@
         "資料庫",
         "1433"
       ],
-      "possible_cause": "可能是主機地址、資料庫服務或網路連接埠問題。",
+      "possible_cause": "可能為執行個體名稱、服務狀態、實際 TCP 埠或網路路徑異常；1433 並非所有執行個體的固定埠。",
       "steps": [
-        "記錄完整錯誤訊息",
-        "確認伺服器地址與埠",
-        "檢查資料庫服務狀態",
-        "由管理員檢查防火牆規則與連線設定。"
+        "記錄去識別化錯誤代碼，確認單台或多台受影響",
+        "由授權人員唯讀核對執行個體名稱、服務狀態及實際監聽埠",
+        "對核准目標及實際埠測試 TCP 可達性；勿直接停用防火牆",
+        "由管理員依變更流程處理，使用測試資料確認連線"
       ],
-      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
-      "customer_question": "畫面有出現連線逾時或其他錯誤嗎？",
+      "verification": "授權人員確認測試連線與原功能正常；不以 Ping 成功替代資料庫連線驗證。",
+      "customer_question": "是只有一台電腦連線逾時，還是全部都無法使用？",
       "source": {
         "type": "synthetic",
-        "related_url": "https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/troubleshoot-connecting-to-the-sql-server-database-engine",
-        "link_status": "unverified_reference"
+        "related_url": "https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/network-related-or-instance-specific-error-occurred-while-establishing-connection",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-09",
+        "note": "官方文件支持技術觀念；排查流程為原創模擬，未經實務驗證。"
       },
       "review_status": "demo_unvalidated",
-      "system_version": "vendor_neutral",
+      "system_version": "SQL Server（依實際版本）",
       "visibility": "public",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "DB-02",
@@ -114,24 +116,26 @@
         "error",
         "log"
       ],
-      "possible_cause": "可能存在設定錯誤、磁碟不足或埠衝突。",
+      "possible_cause": "啟動失敗原因尚未確認；錯誤日誌可提供啟動及停止相關診斷線索。",
       "steps": [
-        "查看錯誤日誌",
-        "確認磁碟空間",
-        "由管理員檢查服務與埠狀態",
-        "備份並依維護流程處理，勿直接刪除資料檔。"
+        "由授權人員確認服務狀態及失敗時間",
+        "在本機查看對應時間的錯誤日誌，僅記錄去識別化錯誤類型",
+        "依日誌線索唯讀檢查相關設定、容量或資源狀態",
+        "交由管理員依維護程序處理；勿刪除資料檔或反覆強制啟動"
       ],
-      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
-      "customer_question": "是全部電腦都不能使用，還是只有這台？",
+      "verification": "授權人員確認服務穩定且測試連線正常，並檢查是否仍有相關錯誤。",
+      "customer_question": "資料庫服務是啟動後立即停止，還是一直無法啟動？",
       "source": {
         "type": "synthetic",
         "related_url": "https://dev.mysql.com/doc/refman/8.4/en/error-log.html",
-        "link_status": "unverified_reference"
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-09",
+        "note": "官方文件支持技術觀念；排查流程為原創模擬，未經實務驗證。"
       },
       "review_status": "demo_unvalidated",
-      "system_version": "vendor_neutral",
+      "system_version": "MySQL 8.4",
       "visibility": "public",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "WIN-01",
@@ -366,24 +370,26 @@
         "空間",
         "權限"
       ],
-      "possible_cause": "可能為目的地容量、權限或備份服務異常。",
+      "possible_cause": "可能為備份目的地、容量、權限或作業異常；備份完成不代表已證實可還原。",
       "steps": [
-        "記錄錯誤代碼",
-        "確認目的地可用容量",
-        "確認備份服務與權限",
-        "依正式流程重新驗證備份及還原測試。"
+        "確認備份作業結果、時間與去識別化錯誤類型",
+        "由授權人員唯讀確認目的地容量與適用權限",
+        "保留既有備份，由管理員依正式流程排除問題",
+        "在隔離測試環境執行授權還原驗證，不覆蓋正式資料庫"
       ],
-      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
-      "customer_question": "備份畫面有顯示錯誤訊息嗎？",
+      "verification": "確認備份作業成功，並由授權人員在隔離環境驗證還原及資料一致性。",
+      "customer_question": "是備份作業顯示失敗，還是備份完成但尚未確認能否還原？",
       "source": {
         "type": "synthetic",
-        "related_url": "https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/back-up-and-restore-of-sql-server-databases",
-        "link_status": "unverified_reference"
+        "related_url": "https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/back-up-and-restore-of-sql-server-databases?view=sql-server-ver17",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-09",
+        "note": "官方文件支持技術觀念；排查流程為原創模擬，未經實務驗證。"
       },
       "review_status": "demo_unvalidated",
-      "system_version": "vendor_neutral",
+      "system_version": "SQL Server（依實際版本）",
       "visibility": "public",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "NHI-001",
