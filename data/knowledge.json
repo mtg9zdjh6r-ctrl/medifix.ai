@@ -151,24 +151,26 @@
         "windows",
         "共享"
       ],
-      "possible_cause": "帳號格式、快取認證或共用權限可能不符。",
+      "possible_cause": "帳號格式、既有認證、共用權限或 SMB 版本安全政策可能不符。",
       "steps": [
-        "確認共用端帳號與權限",
-        "確認是否有舊的認證",
-        "請管理員確認 SMB 安全設定",
-        "不要為排查關閉認證或啟用不安全的訪客存取。"
+        "確認單台或多台受影響，記錄去識別化錯誤類型",
+        "由授權人員核對共用端帳號格式、權限及既有認證，不要求提供密碼",
+        "唯讀確認 Windows 版本及 SMB 安全政策；新版簽章要求可能與僅支援訪客的設備不相容",
+        "保留簽章、加密及認證設定，由管理員評估相容性修正"
       ],
-      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
-      "customer_question": "其他電腦可以正常開啟共用資料夾嗎？",
+      "verification": "授權人員以測試帳號及非敏感測試檔確認共用存取正常，安全政策保持有效。",
+      "customer_question": "其他電腦能開啟同一個共用資料夾嗎？",
       "source": {
         "type": "synthetic",
         "related_url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/enable-insecure-guest-logons-smb2-and-smb3",
-        "link_status": "unverified_reference"
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-10",
+        "note": "官方文件支持技術觀念；排查流程為原創模擬，未經實務驗證。"
       },
       "review_status": "demo_unvalidated",
-      "system_version": "vendor_neutral",
+      "system_version": "Windows 10/11、Windows Server 2016–2025（依版本及版本別確認）",
       "visibility": "public",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-10"
     },
     {
       "id": "WIN-02",
@@ -182,24 +184,26 @@
         "c槽",
         "滿了"
       ],
-      "possible_cause": "應用程式可能無法建立暫存檔或寫入日誌。",
+      "possible_cause": "磁碟剩餘容量不足可能妨礙暫存檔、日誌或應用程式寫入。",
       "steps": [
-        "查看可用容量",
-        "辨識大型檔案類型",
-        "請管理員依保留政策清理",
-        "勿刪除醫療資料或資料庫檔案。"
+        "在檔案總管的此電腦查看各磁碟剩餘容量",
+        "確認哪個磁碟出現警示，唯讀檢視儲存空間分類",
+        "由管理員依保留政策審核清理候選項目，不直接啟用自動清理",
+        "不得刪除醫療資料、資料庫、備份或未確認用途的檔案"
       ],
-      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
-      "customer_question": "電腦有顯示空間不足嗎？",
+      "verification": "確認相關磁碟容量改善，並以測試資料確認原功能可正常寫入。",
+      "customer_question": "是電腦顯示磁碟空間不足，還是只有某個程式無法儲存？",
       "source": {
         "type": "synthetic",
-        "related_url": "https://support.microsoft.com/windows",
-        "link_status": "unverified_reference"
+        "related_url": "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-10",
+        "note": "官方文件支持技術觀念；排查流程為原創模擬，未經實務驗證。"
       },
       "review_status": "demo_unvalidated",
-      "system_version": "vendor_neutral",
+      "system_version": "Windows 10/11",
       "visibility": "public",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-10"
     },
     {
       "id": "PR-01",
@@ -212,24 +216,26 @@
         "卡住",
         "spooler"
       ],
-      "possible_cause": "可能為印表機離線、佇列卡住或驅動設定。",
+      "possible_cause": "可能為印表機離線、紙張異常、連線、列印佇列或驅動問題。",
       "steps": [
-        "確認電源及連線",
-        "確認預設印表機",
-        "查看列印佇列",
-        "由授權人員檢查驅動及列印服務。"
+        "確認單一應用程式或所有文件受影響",
+        "檢查電源、紙張、設備錯誤燈及 USB 或核准網路連線",
+        "在 Windows 印表機設定查看目標設備與佇列狀態，不取消其他人的工作",
+        "由授權人員安排驅動或列印服務處理；不得直接清空共用佇列"
       ],
-      "verification": "由授權人員使用測試資料確認原功能恢復；未實測不可視為已驗證。",
-      "customer_question": "其他文件可以正常列印嗎？",
+      "verification": "以不含個資的 Windows 測試頁及模擬應用文件確認列印正常。",
+      "customer_question": "其他文件或 Windows 測試頁可以正常列印嗎？",
       "source": {
         "type": "synthetic",
-        "related_url": "https://support.microsoft.com/windows",
-        "link_status": "unverified_reference"
+        "related_url": "https://support.microsoft.com/en-us/windows/hardware/printer/fix-printer-connection-and-printing-problems-in-windows",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-10",
+        "note": "官方文件支持技術觀念；排查流程為原創模擬，未經實務驗證。"
       },
       "review_status": "demo_unvalidated",
-      "system_version": "vendor_neutral",
+      "system_version": "Windows 10/11",
       "visibility": "public",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-10"
     },
     {
       "id": "NET-03",
