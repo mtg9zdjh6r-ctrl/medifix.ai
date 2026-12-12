@@ -1467,6 +1467,321 @@
       "system_version": "vendor_neutral",
       "visibility": "public",
       "updated_at": "2026-12-07"
+    },
+    {
+      "id": "CLM-07",
+      "category": "健保申報",
+      "title": "錯誤行列定位",
+      "keywords": [
+        "行列",
+        "字元",
+        "標籤",
+        "XML",
+        "錯誤位置"
+      ],
+      "possible_cause": "解析器指出的位置可能是發現錯誤處而非起因。",
+      "steps": [
+        "保留原始檔與去識別化錯誤訊息",
+        "在授權本機以唯讀方式開啟原始檔，不先重新排版",
+        "依回覆定位列、字元與標籤，檢查前後結構",
+        "比對適用門診規格，由負責人修正來源並重新產檔"
+      ],
+      "verification": "由授權人員以模擬資料核對排查結果；正式案件以官方受理及院所確認為準。",
+      "customer_question": "第幾列第幾字元怎麼找？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://www.nhi.gov.tw/ch/dl-23167-b8a2c6e9ccd843cb93ede5e8af8ddec6-1.pdf",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-12",
+        "note": "公開官方文件作為背景；流程為原創模擬，須核對當期規格，未經院所實測。"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "西醫基層門診；依費用年月、當期規格及HIS版本確認",
+      "visibility": "public",
+      "updated_at": "2026-12-12"
+    },
+    {
+      "id": "CLM-08",
+      "category": "健保申報",
+      "title": "全形半形欄位異常",
+      "keywords": [
+        "全形",
+        "半形",
+        "空白",
+        "數字",
+        "欄位"
+      ],
+      "possible_cause": "全形數字或空白可能不符合指定欄位限制。",
+      "steps": [
+        "確認錯誤欄位及適用格式",
+        "在本機辨識全形數字、字母與空白",
+        "僅對規格要求的欄位確認差異，不全面轉換中文",
+        "由負責人修正來源資料並重新檢核"
+      ],
+      "verification": "由授權人員以模擬資料核對排查結果；正式案件以官方受理及院所確認為準。",
+      "customer_question": "數字看起來一樣為何不通過？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://www.nhi.gov.tw/ch/cp-5367-8d6c5-2757-1.html",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-12",
+        "note": "公開官方文件作為背景；流程為原創模擬，須核對當期規格，未經院所實測。"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "西醫基層門診；依費用年月、當期規格及HIS版本確認",
+      "visibility": "public",
+      "updated_at": "2026-12-12"
+    },
+    {
+      "id": "CLM-09",
+      "category": "健保申報",
+      "title": "編碼與欄位長度異常",
+      "keywords": [
+        "編碼",
+        "位元組",
+        "字元",
+        "長度",
+        "BOM"
+      ],
+      "possible_cause": "編碼宣告、實際編碼或欄位長度定義可能不符。",
+      "steps": [
+        "保留原始檔",
+        "本機唯讀確認宣告及實際編碼",
+        "依適用規格區分字元數與位元組數，不預設所有欄位相同",
+        "由負責人重新產檔並檢核"
+      ],
+      "verification": "由授權人員以模擬資料核對排查結果；正式案件以官方受理及院所確認為準。",
+      "customer_question": "文字正常但長度錯誤怎麼辦？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://www.nhi.gov.tw/ch/dl-23167-b8a2c6e9ccd843cb93ede5e8af8ddec6-1.pdf",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-12",
+        "note": "公開官方文件作為背景；流程為原創模擬，須核對當期規格，未經院所實測。"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "西醫基層門診；依費用年月、當期規格及HIS版本確認",
+      "visibility": "public",
+      "updated_at": "2026-12-12"
+    },
+    {
+      "id": "CLM-10",
+      "category": "健保申報",
+      "title": "多筆申報錯誤逐一排查",
+      "keywords": [
+        "錯誤碼",
+        "退件",
+        "逐筆",
+        "檢核結果"
+      ],
+      "possible_cause": "格式錯誤與業務檢核錯誤可能屬不同階段。",
+      "steps": [
+        "確認收件及檢核階段",
+        "下載正式結果並在本機逐筆記錄代碼與欄位",
+        "比對適用版本官方代碼說明，未知代碼不猜測",
+        "由申報負責人確認補正流程及結果"
+      ],
+      "verification": "由授權人員以模擬資料核對排查結果；正式案件以官方受理及院所確認為準。",
+      "customer_question": "申報後很多錯誤碼要怎麼處理？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://www.nhi.gov.tw/ch/dl-23167-b8a2c6e9ccd843cb93ede5e8af8ddec6-1.pdf",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-12",
+        "note": "公開官方文件作為背景；流程為原創模擬，須核對當期規格，未經院所實測。"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "西醫基層門診；依費用年月、當期規格及HIS版本確認",
+      "visibility": "public",
+      "updated_at": "2026-12-12"
+    },
+    {
+      "id": "CLM-11",
+      "category": "健保申報",
+      "title": "申報明細點數加總差異",
+      "keywords": [
+        "明細",
+        "加總",
+        "點數",
+        "總表",
+        "金額"
+      ],
+      "possible_cause": "比較範圍、費用類別或計算規則可能不一致。",
+      "steps": [
+        "核對費用年月及批次",
+        "區分點數與金額，確認比較欄位",
+        "依適用填表規格在本機核對明細及總表",
+        "由申報負責人確認差異，不直接改病歷"
+      ],
+      "verification": "由授權人員以模擬資料核對排查結果；正式案件以官方受理及院所確認為準。",
+      "customer_question": "明細加總與總表點數不同怎麼查？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://www.nhi.gov.tw/ch/cp-5367-8d6c5-2757-1.html",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-12",
+        "note": "公開官方文件作為背景；流程為原創模擬，須核對當期規格，未經院所實測。"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "西醫基層門診；依費用年月、當期規格及HIS版本確認",
+      "visibility": "public",
+      "updated_at": "2026-12-12"
+    },
+    {
+      "id": "CLM-12",
+      "category": "健保申報",
+      "title": "抽審名單下載與匯入",
+      "keywords": [
+        "抽審",
+        "名單",
+        "匯入",
+        "費用年月"
+      ],
+      "possible_cause": "可能是月份、案件類別或院所權限不符。",
+      "steps": [
+        "由授權人員依通知進入正式審查服務",
+        "核對費用年月及案件清單",
+        "依院所核准HIS手冊查詢或匯入，選單因版本而異",
+        "本機核對案件數及指定就醫紀錄"
+      ],
+      "verification": "由授權人員以模擬資料核對排查結果；正式案件以官方受理及院所確認為準。",
+      "customer_question": "怎麼找到本月抽審病患？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://www.nhi.gov.tw/ch/dl-12680-ba056813d06b4df2aa084b36e08a8277-1.pdf",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-12",
+        "note": "公開官方文件作為背景；流程為原創模擬，須核對當期規格，未經院所實測。"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "西醫基層門診；依費用年月、當期規格及HIS版本確認",
+      "visibility": "public",
+      "updated_at": "2026-12-12"
+    },
+    {
+      "id": "CLM-13",
+      "category": "健保申報",
+      "title": "指定抽審病歷批次補印",
+      "keywords": [
+        "抽審",
+        "病歷",
+        "批次",
+        "補印",
+        "列印"
+      ],
+      "possible_cause": "可能未選對案件、日期或報表功能。",
+      "steps": [
+        "在授權本機核對抽審清單及通知要求",
+        "依核准HIS手冊選擇指定案件及病歷期間",
+        "若支援批次輸出先以模擬資料測試，否則逐案輸出",
+        "核對每案頁數及附件，禁止將病歷傳給公開AI"
+      ],
+      "verification": "由授權人員以模擬資料核對排查結果；正式案件以官方受理及院所確認為準。",
+      "customer_question": "如何一次列印需要抽審的病患？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://www.nhi.gov.tw/ch/dl-12680-ba056813d06b4df2aa084b36e08a8277-1.pdf",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-12",
+        "note": "公開官方文件作為背景；流程為原創模擬，須核對當期規格，未經院所實測。"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "西醫基層門診；依費用年月、當期規格及HIS版本確認",
+      "visibility": "public",
+      "updated_at": "2026-12-12"
+    },
+    {
+      "id": "CLM-14",
+      "category": "健保申報",
+      "title": "抽審病歷電子檔輸出",
+      "keywords": [
+        "抽審",
+        "PDF",
+        "電子檔",
+        "匯出"
+      ],
+      "possible_cause": "可能是輸出功能、格式或附件不符。",
+      "steps": [
+        "先確認當期送審格式及院所資格",
+        "依核准HIS功能匯出，若允許PDF且不影響必要簽章可使用本機PDF列印",
+        "在本機逐案檢查可讀性、頁數及附件",
+        "僅使用院所核准儲存位置與正式送審管道"
+      ],
+      "verification": "由授權人員以模擬資料核對排查結果；正式案件以官方受理及院所確認為準。",
+      "customer_question": "抽審病歷如何轉成電子檔？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://www.nhi.gov.tw/ch/dl-12680-ba056813d06b4df2aa084b36e08a8277-1.pdf",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-12",
+        "note": "公開官方文件作為背景；流程為原創模擬，須核對當期規格，未經院所實測。"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "西醫基層門診；依費用年月、當期規格及HIS版本確認",
+      "visibility": "public",
+      "updated_at": "2026-12-12"
+    },
+    {
+      "id": "CLM-15",
+      "category": "健保申報",
+      "title": "電子抽審上傳失敗",
+      "keywords": [
+        "抽審",
+        "上傳",
+        "電子檔",
+        "失敗"
+      ],
+      "possible_cause": "可能涉及格式、傳輸元件、權限或案件對應。",
+      "steps": [
+        "確認當期官方操作說明及受理狀態",
+        "核對檔案格式、案件對應及適用限制",
+        "由授權人員檢查正式傳輸元件與連線",
+        "保留結果，不盲目重送"
+      ],
+      "verification": "由授權人員以模擬資料核對排查結果；正式案件以官方受理及院所確認為準。",
+      "customer_question": "抽審電子檔傳不上去怎麼辦？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://www.nhi.gov.tw/ch/dl-12680-ba056813d06b4df2aa084b36e08a8277-1.pdf",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-12",
+        "note": "公開官方文件作為背景；流程為原創模擬，須核對當期規格，未經院所實測。"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "西醫基層門診；依費用年月、當期規格及HIS版本確認",
+      "visibility": "public",
+      "updated_at": "2026-12-12"
+    },
+    {
+      "id": "CLM-16",
+      "category": "健保申報",
+      "title": "抽審缺件與補傳",
+      "keywords": [
+        "抽審",
+        "缺件",
+        "補傳",
+        "附件"
+      ],
+      "possible_cause": "可能有附件漏選或案件未完整受理。",
+      "steps": [
+        "核對正式通知與原送審結果",
+        "在本機逐案比對要求與已送附件",
+        "依當期官方補件程序由負責人處理，不假定可單獨追加",
+        "確認補件受理結果及留存紀錄"
+      ],
+      "verification": "由授權人員以模擬資料核對排查結果；正式案件以官方受理及院所確認為準。",
+      "customer_question": "抽審送出後發現漏附件怎麼辦？",
+      "source": {
+        "type": "synthetic",
+        "related_url": "https://www.nhi.gov.tw/ch/dl-12680-ba056813d06b4df2aa084b36e08a8277-1.pdf",
+        "link_status": "public_reference_checked",
+        "checked_at": "2026-12-12",
+        "note": "公開官方文件作為背景；流程為原創模擬，須核對當期規格，未經院所實測。"
+      },
+      "review_status": "demo_unvalidated",
+      "system_version": "西醫基層門診；依費用年月、當期規格及HIS版本確認",
+      "visibility": "public",
+      "updated_at": "2026-12-12"
     }
   ]
 }
