@@ -4,8 +4,8 @@
 
 ## 目前功能
 - 手機、平板、電腦響應式網頁
-- 自然語言文字輸入、37 筆自編模擬故障案例（載入外部 JSON 成功時；內建備援 17 筆）
-- 瀏覽器端中英文詞彙重疊檢索（非 Embedding、非 RAG、非生成式 AI）
+- 自然語言文字輸入、56 筆自編模擬故障案例（載入外部 JSON 成功時；內建備援 17 筆）
+- 瀏覽器端中英文詞彙重疊檢索（本機模式非 Embedding、非生成式 AI；另有選用的後端關鍵字 RAG）
 - 顯示最多三筆相似案例、建議排查步驟、相關技術文件連結
 - 本機回饋紀錄，不保留原始問題文字，不跨裝置同步
 
@@ -52,4 +52,9 @@ GitHub repository Settings → Pages → Build and deployment → Deploy from a 
 - Connect this GitHub repository to a Worker named medifix-ai. Root directory: backend. Build command: empty. Deploy command: npx wrangler deploy. The Wrangler file sets AI binding.
 - In Worker Settings > Variables and Secrets create a Secret named DEMO_KEY with a unique random value at least 24 characters long. Never commit it, share it, or use an account password/API token. Keep Workers Free plan; capacity and model availability must be tested.
 - Open the GitHub Pages AI 診斷測試 tab, enter your own Worker HTTPS URL and DEMO_KEY locally, test /health and a synthetic question. Health is configuration-only. No credentials or query saved by the front-end code.
-- Backend snapshots 37 synthetic records, retrieves four by lexical overlap, calls Qwen3-30B, returns selected record IDs. No embedding/vector index yet. Regenerate snapshot if dataset changes. No live deployment or inference verified. No formal rate limiting beyond provider quotas and a private demo secret; do not distribute secret publicly. Never use actual patient/company/customer data.
+- Backend snapshots 56 synthetic records, retrieves four by lexical overlap, calls Qwen3-30B, returns selected record IDs. No embedding/vector index yet. Regenerate snapshot if dataset changes. No live deployment or inference verified. No formal rate limiting beyond provider quotas and a private demo secret; do not distribute secret publicly. Never use actual patient/company/customer data.
+
+## 2026-12-12 知識庫更新
+- main 分支公開 JSON 與 Worker CASES 均為 56 筆；逐筆比對 ID、標題、分類、關鍵詞、原因、步驟、驗證及客服詢問一致。
+- 新增 CLM-07 至 CLM-16：申報行列、全半形、編碼、錯誤碼排查、點數及電子抽審。均為未經院所實測的模擬案例；官方規格及連結仍需逐項確認。
+- 本次僅更新文件；未改模型、安全設定或部署。上述舊版段落保留為歷史紀錄。線上 Worker 與 Pages 狀態及推論尚待驗收。
